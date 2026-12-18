@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>最后一班地铁 · Last Train</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage" id="stage" aria-label="最后一班地铁座椅清洁演示">
+  <canvas id="game" width="540" height="960" aria-label="地铁车厢画布：拖动工具清洁靠背和坐垫">
+    你的浏览器不支持 Canvas，无法运行这个清洁演示。
+  </canvas>
+
+  <header class="hud">
+    <div class="hud-row">
+      <svg class="train" viewBox="0 0 52 52" aria-hidden="true">
+        <path d="M13 37 5 49h6l2-3h22l2 3h6l-8-12M15 43l2-3h14l2 3Z" fill="#ffbf52" fill-rule="evenodd"/>
+        <rect x="5" y="4" width="38" height="35" rx="10" fill="#ffbf52"/>
+        <g fill="#10263b">
+          <rect x="9" y="13" width="30" height="13" rx="4"/>
+          <rect x="17" y="8" width="14" height="2.4" rx="1.2"/>
+          <circle cx="14" cy="32" r="3"/><circle cx="34" cy="32" r="3"/>
+        </g>
+        <path d="M23 13h2v13h-2Z" fill="#ffbf52"/>
+        <path d="M43 0q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9" fill="#fff6cb"/>
+      </svg>
+      <div class="title-block">
+        <h1 id="title">最后一班地铁</h1>
+        <p id="subtitle">洗净两处靠背和两块坐垫</p>
+      </div>
+      <div class="hud-actions">
+        <button id="langBtn" type="button" aria-label="Switch language">EN</button>
+        <button id="muteBtn" type="button" aria-label="静音">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/>
+            <path class="sound-on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+            <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+          </svg></button>
+      </div>
+    </div>
+    <div class="hud-row stats">
+      <div class="stat">
+        <span class="stat-label" id="cleanLabel">清洁度</span>
+        <strong id="cleanPct">0%</strong>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+      <div class="stat right">
+        <span class="stat-label" id="seatsLabel">已清洁区域</span>
+        <strong id="seatsCount">0/4</strong>
+      </div>
+    </div>
+    <p id="instruction" class="instruction">拖动吸尘器，吸掉座椅上的灰尘</p>
+  </header>
+
+  <nav class="toolbar" id="toolbar" aria-label="清洁工具"></nav>
+
+  <section class="complete hidden" id="complete" aria-live="polite">
+    <div class="complete-card">
+      <h2 id="completeTitle">车厢恢复了 ✨</h2>
+      <p id="completeMeta">用时 0 秒</p>
+      <div class="compare" id="compare">
+        <canvas id="afterImg" aria-label="清洁后的车厢"></canvas>
+        <div class="compare-before" id="compareBefore">
+          <canvas id="beforeImg" aria-label="清洁前的车厢"></canvas>
+        </div>
+        <div class="compare-line" id="compareLine"></div>
+        <span class="compare-tag left" id="beforeTag">清洁前</span>
+        <span class="compare-tag right" id="afterTag">清洁后</span>
+        <input id="compareSlider" type="range" min="0" max="100" value="50"
+               aria-label="拖动查看清洁前后对比">
+      </div>
+      <div class="complete-actions">
+        <button id="replayBtn" type="button">再玩一次</button>
+        <button id="nextBtn" type="button" class="primary">下一节车厢 →</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+<script>
+// 来源统计:记录utm与首次完成(本地,无后端限制见README)
+(function(){try{var p=new URLSearchParams(location.search);var src=p.get('utm_source')||p.get('src')||document.referrer||'direct';var k='jugong_play_stats';var s=JSON.parse(localStorage.getItem(k)||'{}');s.visits=(s.visits||0)+1;s.last_src=src;s.last_visit=new Date().toISOString();localStorage.setItem(k,JSON.stringify(s));window.__playStats=s;var done=false;new MutationObserver(function(){var c=document.getElementById('complete');if(c&&!c.classList.contains('hidden')&&!done){done=true;s.first_complete_at=s.first_complete_at||new Date().toISOString();s.completes=(s.completes||0)+1;s.complete_src=src;localStorage.setItem(k,JSON.stringify(s));}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});}catch(e){}})();
+</script>
+</body>
+</html>
